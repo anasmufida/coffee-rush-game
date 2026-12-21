@@ -1,0 +1,62 @@
+{
+  "id": "coffee-delivery",
+  "version": "0.1.0",
+  "orientation": "landscape",
+  "name": "Coffee Delivery",
+  "sdk_version": "1.0",
+  "config_file": "config.json",
+  "score": {
+    "better": "higher",
+    "max": 10000
+  },
+  "duration": {
+    "min_ms": 0,
+    "max_ms": 300000
+  },
+  "metrics": [
+    {
+      "key": "level",
+      "type": "integer",
+      "min": 1,
+      "max": 20
+    },
+    {
+      "key": "distance_m",
+      "type": "integer",
+      "min": 0,
+      "max": 800
+    },
+    {
+      "key": "coins",
+      "type": "integer",
+      "min": 0,
+      "max": 175
+    },
+    {
+      "key": "fuel_pct",
+      "type": "integer",
+      "min": 0,
+      "max": 100
+    }
+  ],
+  "editable": [
+    {
+      "path": "theme.primary",
+      "type": "color",
+      "label": "Primary",
+      "brand": "primary_color"
+    },
+    {
+      "path": "theme.secondary",
+      "type": "color",
+      "label": "Secondary",
+      "brand": "secondary_color"
+    },
+    {
+      "path": "title",
+      "type": "text",
+      "label": "Judul internal",
+      "max_length": 32
+    }
+  ]
+}

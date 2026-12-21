@@ -1,0 +1,408 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:siberpos:gamecenter:game-manifest:1",
+  "title": "game.json: identitas dan aturan satu versi game di Game Center",
+  "description": "Syarat keras zip game hanya index.html di akar zip. game.json boleh ditulis developer atau dibuat di halaman upload SiberPOS Internal dari config.json. Nama, ikon, genre, deskripsi, dan screenshot diatur di Info game oleh SiberPOS Internal; name, description, dan icon di file ini hanya mengisi awal Info game saat game pertama kali diunggah. Folder gc/ di akar zip dicadangkan untuk gambar unggahan klien (gc/uploads/). Aturan di file ini melekat pada versi: mengubahnya berarti versi baru, tanpa membangun ulang kode game. Pemeriksaan yang tidak bisa dinyatakan dengan JSON Schema (misalnya path editable harus ada di config_file) dijalankan Game Center saat upload; daftarnya ada di docs/architecture.md bagian 'Pemeriksaan game.json saat upload'. Semua pattern ditulis tanpa lookahead agar cocok dengan mesin regex Go (RE2).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "version", "orientation"],
+  "dependentRequired": {
+    "editable": ["config_file"],
+    "score": ["sdk_version"],
+    "duration": ["sdk_version"],
+    "metrics": ["sdk_version"]
+  },
+  "if": { "required": ["sdk_version"] },
+  "then": { "required": ["duration"] },
+  "properties": {
+    "$schema": {
+      "description": "Opsional, hanya untuk bantuan editor.",
+      "type": "string"
+    },
+    "id": {
+      "description": "ID tetap game: huruf kecil, angka, dan tanda hubung. Tidak boleh berubah antarversi.",
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 64,
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "name": {
+      "description": "Isian awal nama di Info game saat game pertama kali diunggah. Nama yang tampil diatur SiberPOS Internal dan tidak bisa diganti klien.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60
+    },
+    "version": {
+      "description": "Versi semver. Harus lebih tinggi dari semua versi game ini yang sudah ada.",
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z-]+(\\.[0-9A-Za-z-]+)*)?(\\+[0-9A-Za-z-]+(\\.[0-9A-Za-z-]+)*)?$"
+    },
+    "description": {
+      "description": "Isian awal deskripsi di Info game saat game pertama kali diunggah.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "orientation": {
+      "description": "Orientasi layar yang dipakai CW Club saat menjalankan game.",
+      "enum": ["portrait", "landscape", "any"]
+    },
+    "icon": {
+      "description": "Path ikon PNG persegi di zip, sebagai isian awal ikon di Info game. File ini otomatis dikunci, jadi tidak muncul sebagai asset yang bisa diganti klien.",
+      "$ref": "#/$defs/filePath"
+    },
+    "sdk_version": {
+      "description": "Versi protokol bridge (MAJOR.MINOR) yang dibutuhkan game, bukan versi paket SDK (paket SDK punya semver sendiri). Kosong berarti game tidak mengirim hasil. Muncul di daftar game CW Club sebagai minSdkVersion dan dibandingkan per bagian sebagai angka. Jika diisi, duration wajib.",
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "config_file": {
+      "description": "Path config milik developer (objek JSON) yang berisi nilai bawaan.",
+      "$ref": "#/$defs/filePath"
+    },
+    "score": {
+      "$ref": "#/$defs/score"
+    },
+    "duration": {
+      "$ref": "#/$defs/duration"
+    },
+    "metrics": {
+      "description": "Angka tambahan yang boleh dikirim di hasil main.",
+      "type": "array",
+      "maxItems": 20,
+      "items": { "$ref": "#/$defs/metric" }
+    },
+    "editable": {
+      "description": "Nilai config yang boleh diubah klien di SiberPOS Backoffice. Nilai yang tidak disebut tetap seperti buatan developer.",
+      "type": "array",
+      "maxItems": 100,
+      "items": { "$ref": "#/$defs/editableField" }
+    },
+    "assets": {
+      "description": "Keterangan tambahan untuk asset. Semua asset bisa diganti klien secara bawaan, termasuk yang tidak disebut di sini.",
+      "type": "array",
+      "maxItems": 500,
+      "items": { "$ref": "#/$defs/asset" }
+    }
+  },
+  "$defs": {
+    "filePath": {
+      "description": "Path relatif di dalam zip, dipisah '/'. Setiap bagian diawali huruf, angka, '_' atau '-', jadi '..', path absolut, dan file tersembunyi tidak mungkin.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 255,
+      "pattern": "^[A-Za-z0-9_-][A-Za-z0-9._-]*(/[A-Za-z0-9_-][A-Za-z0-9._-]*)*$"
+    },
+    "pathGlob": {
+      "description": "Path atau pola. '*' cocok dengan apa pun di dalam satu folder, '**' cocok lintas folder. Contoh: assets/ui/*, assets/**/*.png.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 255,
+      "pattern": "^[A-Za-z0-9_*-][A-Za-z0-9._*-]*(/[A-Za-z0-9_*-][A-Za-z0-9._*-]*)*$"
+    },
+    "configPath": {
+      "description": "Path bertitik ke nilai di config, misalnya timer.seconds. Bagian berupa angka menunjuk indeks array. Di dalam fields sebuah list, path relatif terhadap satu item.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "pattern": "^([A-Za-z_$][A-Za-z0-9_$-]*|[0-9]+)(\\.([A-Za-z_$][A-Za-z0-9_$-]*|[0-9]+))*$"
+    },
+    "label": {
+      "description": "Teks yang dilihat klien di SiberPOS Backoffice.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60
+    },
+    "help": {
+      "description": "Penjelasan singkat di bawah isian.",
+      "type": "string",
+      "maxLength": 200
+    },
+    "unit": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 16
+    },
+    "score": {
+      "description": "Aturan skor. Wajib jika game mengirim skor. better = higher wajib punya max; better = lower (misalnya waktu selesai) wajib punya min, karena kecurangannya berupa skor yang terlalu kecil.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["better"],
+      "allOf": [
+        { "if": { "properties": { "better": { "const": "higher" } } }, "then": { "required": ["max"] } },
+        { "if": { "properties": { "better": { "const": "lower" } } }, "then": { "required": ["min"] } }
+      ],
+      "properties": {
+        "better": {
+          "description": "higher: skor lebih tinggi lebih baik. lower: skor lebih rendah lebih baik, misalnya waktu selesai.",
+          "enum": ["higher", "lower"]
+        },
+        "unit": {
+          "description": "Satuan skor, misalnya ms jika waktu menjadi skor.",
+          "$ref": "#/$defs/unit"
+        },
+        "max": {
+          "description": "Skor tertinggi yang mungkin untuk semua pengaturan yang diizinkan. Hasil di atasnya ditolak.",
+          "type": "number"
+        },
+        "min": {
+          "description": "Skor terendah yang mungkin. Berguna untuk skor waktu: hasil di bawahnya ditolak.",
+          "type": "number"
+        }
+      }
+    },
+    "duration": {
+      "description": "Lama bermain yang wajar, dicocokkan dengan duration_ms dari SDK. Wajib jika sdk_version diisi.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["min_ms", "max_ms"],
+      "properties": {
+        "min_ms": { "type": "integer", "minimum": 0 },
+        "max_ms": { "type": "integer", "minimum": 1000 }
+      }
+    },
+    "metric": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "type"],
+      "properties": {
+        "key": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,39}$"
+        },
+        "label": { "$ref": "#/$defs/label" },
+        "type": { "enum": ["integer", "number", "boolean"] },
+        "unit": { "$ref": "#/$defs/unit" },
+        "min": { "type": "number" },
+        "max": { "type": "number" }
+      }
+    },
+    "editableField": {
+      "description": "Satu nilai config yang boleh diubah klien. Tipe menentukan batas yang wajib diisi.",
+      "type": "object",
+      "required": ["path", "type"],
+      "properties": {
+        "type": { "enum": ["number", "select", "color", "toggle", "text", "image", "list", "json"] }
+      },
+      "allOf": [
+        { "if": { "properties": { "type": { "const": "number" } } }, "then": { "$ref": "#/$defs/numberField" } },
+        { "if": { "properties": { "type": { "const": "select" } } }, "then": { "$ref": "#/$defs/selectField" } },
+        { "if": { "properties": { "type": { "const": "color" } } }, "then": { "$ref": "#/$defs/colorField" } },
+        { "if": { "properties": { "type": { "const": "toggle" } } }, "then": { "$ref": "#/$defs/toggleField" } },
+        { "if": { "properties": { "type": { "const": "text" } } }, "then": { "$ref": "#/$defs/textField" } },
+        { "if": { "properties": { "type": { "const": "image" } } }, "then": { "$ref": "#/$defs/imageField" } },
+        { "if": { "properties": { "type": { "const": "list" } } }, "then": { "$ref": "#/$defs/listField" } },
+        { "if": { "properties": { "type": { "const": "json" } } }, "then": { "$ref": "#/$defs/jsonField" } }
+      ]
+    },
+    "itemField": {
+      "description": "Satu field di dalam item list. Path relatif terhadap item. Tidak boleh berisi brand atau affects_score; tanda affects_score dipasang pada list-nya.",
+      "type": "object",
+      "required": ["path", "type"],
+      "properties": {
+        "type": { "enum": ["number", "select", "color", "toggle", "text", "image"] }
+      },
+      "not": {
+        "anyOf": [
+          { "required": ["brand"] },
+          { "required": ["affects_score"] }
+        ]
+      },
+      "allOf": [
+        { "if": { "properties": { "type": { "const": "number" } } }, "then": { "$ref": "#/$defs/numberField" } },
+        { "if": { "properties": { "type": { "const": "select" } } }, "then": { "$ref": "#/$defs/selectField" } },
+        { "if": { "properties": { "type": { "const": "color" } } }, "then": { "$ref": "#/$defs/colorField" } },
+        { "if": { "properties": { "type": { "const": "toggle" } } }, "then": { "$ref": "#/$defs/toggleField" } },
+        { "if": { "properties": { "type": { "const": "text" } } }, "then": { "$ref": "#/$defs/textField" } },
+        { "if": { "properties": { "type": { "const": "image" } } }, "then": { "$ref": "#/$defs/imageField" } }
+      ]
+    },
+    "numberField": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "type", "min", "max"],
+      "properties": {
+        "path": { "$ref": "#/$defs/configPath" },
+        "type": { "const": "number" },
+        "label": { "$ref": "#/$defs/label" },
+        "help": { "$ref": "#/$defs/help" },
+        "affects_score": { "type": "boolean" },
+        "min": { "type": "number" },
+        "max": { "type": "number" },
+        "step": {
+          "description": "Nilai yang sah adalah min + n x step.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "unit": { "$ref": "#/$defs/unit" }
+      }
+    },
+    "selectField": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "type", "options"],
+      "properties": {
+        "path": { "$ref": "#/$defs/configPath" },
+        "type": { "const": "select" },
+        "label": { "$ref": "#/$defs/label" },
+        "help": { "$ref": "#/$defs/help" },
+        "affects_score": { "type": "boolean" },
+        "options": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 50,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["value", "label"],
+            "properties": {
+              "value": { "type": ["string", "number", "boolean"] },
+              "label": { "$ref": "#/$defs/label" }
+            }
+          }
+        }
+      }
+    },
+    "colorField": {
+      "description": "Warna hex #RRGGBB.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "type"],
+      "properties": {
+        "path": { "$ref": "#/$defs/configPath" },
+        "type": { "const": "color" },
+        "label": { "$ref": "#/$defs/label" },
+        "help": { "$ref": "#/$defs/help" },
+        "affects_score": { "type": "boolean" },
+        "brand": {
+          "description": "Diisi otomatis dari profil brand aplikasi; klien boleh menimpa per game.",
+          "enum": ["primary_color", "secondary_color"]
+        }
+      }
+    },
+    "toggleField": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "type"],
+      "properties": {
+        "path": { "$ref": "#/$defs/configPath" },
+        "type": { "const": "toggle" },
+        "label": { "$ref": "#/$defs/label" },
+        "help": { "$ref": "#/$defs/help" },
+        "affects_score": { "type": "boolean" }
+      }
+    },
+    "textField": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "type", "max_length"],
+      "properties": {
+        "path": { "$ref": "#/$defs/configPath" },
+        "type": { "const": "text" },
+        "label": { "$ref": "#/$defs/label" },
+        "help": { "$ref": "#/$defs/help" },
+        "affects_score": { "type": "boolean" },
+        "min_length": { "type": "integer", "minimum": 0 },
+        "max_length": { "type": "integer", "minimum": 1, "maximum": 2000 },
+        "multiline": { "type": "boolean" }
+      }
+    },
+    "imageField": {
+      "description": "Gambar yang path-nya disimpan di config, relatif terhadap akar zip. Unggahan klien disesuaikan ke width x height lalu disimpan sebagai gc/uploads/{id}.{ext}; formatnya mengikuti gambar bawaan field itu (PNG jika tidak ada).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "type", "width", "height"],
+      "properties": {
+        "path": { "$ref": "#/$defs/configPath" },
+        "type": { "const": "image" },
+        "label": { "$ref": "#/$defs/label" },
+        "help": { "$ref": "#/$defs/help" },
+        "affects_score": { "type": "boolean" },
+        "brand": {
+          "description": "Diisi otomatis dari logo di profil brand aplikasi.",
+          "enum": ["logo"]
+        },
+        "width": { "type": "integer", "minimum": 1, "maximum": 4096 },
+        "height": { "type": "integer", "minimum": 1, "maximum": 4096 }
+      }
+    },
+    "listField": {
+      "description": "Daftar objek yang bisa ditambah dan dikurangi klien, misalnya kartu menu.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "type", "min_items", "max_items", "fields"],
+      "properties": {
+        "path": { "$ref": "#/$defs/configPath" },
+        "type": { "const": "list" },
+        "label": { "$ref": "#/$defs/label" },
+        "help": { "$ref": "#/$defs/help" },
+        "affects_score": { "type": "boolean" },
+        "min_items": { "type": "integer", "minimum": 0 },
+        "max_items": { "type": "integer", "minimum": 1, "maximum": 200 },
+        "fields": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 10,
+          "items": { "$ref": "#/$defs/itemField" }
+        }
+      }
+    },
+    "jsonField": {
+      "description": "Jalan keluar untuk struktur yang tidak tertampung tipe lain. Hanya diperiksa sebagai JSON valid dengan ukuran terbatas.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "type"],
+      "properties": {
+        "path": { "$ref": "#/$defs/configPath" },
+        "type": { "const": "json" },
+        "label": { "$ref": "#/$defs/label" },
+        "help": { "$ref": "#/$defs/help" },
+        "affects_score": { "type": "boolean" },
+        "max_bytes": { "type": "integer", "minimum": 2, "maximum": 65536 }
+      }
+    },
+    "asset": {
+      "description": "Keterangan untuk satu asset atau sekelompok asset (pola).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path"],
+      "properties": {
+        "path": { "$ref": "#/$defs/pathGlob" },
+        "label": { "$ref": "#/$defs/label" },
+        "group": {
+          "description": "Kelompok di tab Asset. Asset tanpa kelompok tampil di 'Lainnya'.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "help": { "$ref": "#/$defs/help" },
+        "brand": {
+          "description": "Diisi otomatis dari logo di profil brand aplikasi.",
+          "enum": ["logo"]
+        },
+        "locked": {
+          "description": "Asset tidak bisa diganti klien.",
+          "type": "boolean"
+        },
+        "max_seconds": {
+          "description": "Batas durasi untuk audio pengganti.",
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 600
+        },
+        "spritesheet": {
+          "description": "Gambar berisi beberapa frame. Pengganti harus berukuran sama persis. Atlas dengan file JSON dikenali otomatis.",
+          "type": "boolean"
+        }
+      },
+      "if": {
+        "required": ["locked"],
+        "properties": { "locked": { "const": true } }
+      },
+      "then": {
+        "not": { "required": ["brand"] }
+      }
+    }
+  }
+}

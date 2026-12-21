@@ -1,0 +1,1795 @@
+{
+  "title": "Coffee Rush",
+  "theme": {
+    "primary": "#121212",
+    "secondary": "#D9A21C"
+  },
+  "assets": {
+    "home": "home.png",
+    "garage": "shop.png",
+    "logo": "cw.svg",
+    "fleet": "cars.png"
+  },
+  "economy": {
+    "initial": 0,
+    "regular": 1,
+    "special": 25,
+    "first": 70,
+    "failed": 0,
+    "replay": 0.25,
+    "delivery": 15,
+    "recoveryShare": 0.2
+  },
+  "scoreMax": 10000,
+  "fuel": {
+    "initial": 2,
+    "pickup": 1.1,
+    "idle": 0.004,
+    "idleRPM": 850,
+    "rolling": 0.84
+  },
+  "gameplay": {
+    "driving": {
+      "angularDrag": 0.32,
+      "pitchRadiusSq": 1.35,
+      "airGas": 3.1,
+      "airBrake": 4.6,
+      "assistRate": 2.35,
+      "brakeFront": 0.71,
+      "settleRate": 1.25,
+      "strandedDegrees": 82,
+      "strandedSeconds": 2.2,
+      "restSpeed": 0.35,
+      "restSpin": 0.22
+    },
+    "overturnSeconds": 0.85,
+    "overturnDegrees": 117,
+    "drag": 1
+  },
+  "vehicles": [
+    {
+      "id": "van",
+      "name": "Blind Van",
+      "price": 0,
+      "power": 48,
+      "speed": 15,
+      "mass": 1250,
+      "hz": 3.2,
+      "damping": 0.72,
+      "stability": 0.65,
+      "fuel": 42,
+      "radius": 0.32,
+      "wheelbase": 2.5,
+      "clearance": 0.19,
+      "available": true,
+      "torque": 2480,
+      "rpm": 8000,
+      "efficiency": 10,
+      "tank": 2.8,
+      "unlock": 0,
+      "sprite": 0,
+      "response": 0.2,
+      "grip": 1.3,
+      "braking": 10,
+      "centerX": -0.19,
+      "centerY": 0.24,
+      "rearDrive": 0.8,
+      "liftScale": 1,
+      "diveScale": 1,
+      "spinDrag": 1,
+      "startScale": 1,
+      "idleScale": 1,
+      "throttleCost": 0.1,
+      "rpmCost": 0.05,
+      "loadCost": 0.15,
+      "driveRate": 0.014
+    },
+    {
+      "id": "pickup",
+      "name": "Pickup",
+      "price": 850,
+      "power": 61,
+      "speed": 17,
+      "mass": 1190,
+      "hz": 3.25,
+      "damping": 0.83,
+      "stability": 0.7,
+      "fuel": 46,
+      "radius": 0.35,
+      "wheelbase": 2.7,
+      "clearance": 0.23,
+      "available": true,
+      "torque": 2995,
+      "rpm": 8000,
+      "efficiency": 9.7,
+      "tank": 3.1,
+      "unlock": 9,
+      "sprite": 1,
+      "response": 0.16,
+      "grip": 1.32,
+      "braking": 10.3,
+      "centerX": -0.08,
+      "centerY": 0.14,
+      "rearDrive": 0.71,
+      "liftScale": 0.9,
+      "diveScale": 0.93,
+      "spinDrag": 1.08,
+      "startScale": 1.175,
+      "idleScale": 1.1,
+      "throttleCost": 0.11,
+      "rpmCost": 0.055,
+      "loadCost": 0.18,
+      "driveRate": 0.015
+    },
+    {
+      "id": "hilux",
+      "name": "Hilux",
+      "price": 1550,
+      "power": 83,
+      "speed": 19,
+      "mass": 1580,
+      "hz": 2.8,
+      "damping": 0.95,
+      "stability": 0.8,
+      "fuel": 52,
+      "radius": 0.38,
+      "wheelbase": 3,
+      "clearance": 0.27,
+      "available": true,
+      "torque": 4913,
+      "rpm": 8000,
+      "efficiency": 9.4,
+      "tank": 3.5,
+      "unlock": 19,
+      "sprite": 2,
+      "response": 0.19,
+      "grip": 1.55,
+      "braking": 11.4,
+      "centerX": 0.025,
+      "centerY": 0.07,
+      "rearDrive": 0.64,
+      "liftScale": 0.74,
+      "diveScale": 0.85,
+      "spinDrag": 1.2,
+      "startScale": 1.35,
+      "idleScale": 1.25,
+      "throttleCost": 0.12,
+      "rpmCost": 0.06,
+      "loadCost": 0.18,
+      "driveRate": 0.016
+    },
+    {
+      "id": "raptor",
+      "name": "Ranger Raptor",
+      "price": 2150,
+      "power": 108,
+      "speed": 22,
+      "mass": 1790,
+      "hz": 3.15,
+      "damping": 0.95,
+      "stability": 0.9,
+      "fuel": 60,
+      "radius": 0.42,
+      "wheelbase": 3.2,
+      "clearance": 0.31,
+      "available": true,
+      "torque": 6898,
+      "rpm": 8000,
+      "efficiency": 9.25,
+      "tank": 4,
+      "unlock": 29,
+      "sprite": 3,
+      "response": 0.12,
+      "grip": 1.46,
+      "braking": 11.6,
+      "centerX": 0.035,
+      "centerY": 0.12,
+      "rearDrive": 0.73,
+      "liftScale": 0.6,
+      "diveScale": 0.76,
+      "spinDrag": 1.4,
+      "startScale": 1.6,
+      "idleScale": 1.4,
+      "throttleCost": 0.135,
+      "rpmCost": 0.06,
+      "loadCost": 0.2,
+      "driveRate": 0.017
+    }
+  ],
+  "levels": [
+    {
+      "id": 1,
+      "stages": [
+        {
+          "difficulty": 1,
+          "meters": 230,
+          "km": 50,
+          "slope": 14,
+          "environment": "morning",
+          "fuelAt": [
+            0.244,
+            0.419,
+            0.658,
+            0.846
+          ],
+          "coins": [
+            0.05,
+            0.12,
+            0.19,
+            0.3,
+            0.38,
+            0.51,
+            0.59,
+            0.74,
+            0.81,
+            0.92
+          ],
+          "special": 0.55,
+          "refillLiters": 0,
+          "tailScale": 1,
+          "leadIn": 14,
+          "section": ""
+        },
+        {
+          "difficulty": 2,
+          "meters": 235,
+          "km": 50.4,
+          "slope": 15.1,
+          "environment": "daylight",
+          "fuelAt": [
+            0.228,
+            0.395,
+            0.607,
+            0.812
+          ],
+          "coins": [
+            0.05,
+            0.12,
+            0.19,
+            0.3,
+            0.38,
+            0.51,
+            0.59,
+            0.74,
+            0.81,
+            0.92
+          ],
+          "special": 0.55,
+          "refillLiters": 0,
+          "tailScale": 1,
+          "leadIn": 18,
+          "section": ""
+        },
+        {
+          "difficulty": 3,
+          "meters": 240,
+          "km": 50.8,
+          "slope": 16.2,
+          "environment": "sunset",
+          "fuelAt": [
+            0.244,
+            0.39,
+            0.603,
+            0.811
+          ],
+          "coins": [
+            0.05,
+            0.12,
+            0.19,
+            0.3,
+            0.38,
+            0.51,
+            0.59,
+            0.74,
+            0.81,
+            0.92
+          ],
+          "special": 0.55,
+          "refillLiters": 0,
+          "tailScale": 1,
+          "leadIn": 22,
+          "section": ""
+        },
+        {
+          "difficulty": 4,
+          "meters": 245,
+          "km": 51.2,
+          "slope": 17.3,
+          "environment": "night",
+          "fuelAt": [
+            0.228,
+            0.385,
+            0.599,
+            0.809
+          ],
+          "coins": [
+            0.05,
+            0.12,
+            0.19,
+            0.3,
+            0.38,
+            0.51,
+            0.59,
+            0.74,
+            0.81,
+            0.92
+          ],
+          "special": 0.55,
+          "refillLiters": 0,
+          "tailScale": 1,
+          "leadIn": 26,
+          "section": ""
+        },
+        {
+          "difficulty": 5,
+          "meters": 250,
+          "km": 51.6,
+          "slope": 18.4,
+          "environment": "morning",
+          "fuelAt": [
+            0.216,
+            0.379,
+            0.595,
+            0.808
+          ],
+          "coins": [
+            0.05,
+            0.12,
+            0.19,
+            0.3,
+            0.38,
+            0.51,
+            0.59,
+            0.74,
+            0.81,
+            0.92
+          ],
+          "special": 0.55,
+          "refillLiters": 0,
+          "tailScale": 1,
+          "leadIn": 14,
+          "section": ""
+        }
+      ],
+      "clearBonus": 60
+    },
+    {
+      "id": 2,
+      "stages": [
+        {
+          "difficulty": 1,
+          "meters": 240,
+          "km": 50.7,
+          "slope": 15.4,
+          "environment": "daylight",
+          "fuelAt": [
+            0.228,
+            0.459,
+            0.658,
+            0.846
+          ],
+          "coins": [
+            0.05,
+            0.12,
+            0.19,
+            0.3,
+            0.38,
+            0.51,
+            0.59,
+            0.74,
+            0.81,
+            0.92
+          ],
+          "special": 0.55,
+          "refillLiters": 0,
+          "tailScale": 1,
+          "leadIn": 18,
+          "section": ""
+        },
+        {
+          "difficulty": 2,
+          "meters": 245,
+          "km": 51.1,
+          "slope": 16.5,
+          "environment": "sunset",
+          "fuelAt": [
+            0.216,
+            0.431,
+            0.65,
+            0.842
+          ],
+          "coins": [
+            0.05,
+            0.12,
+            0.19,
+            0.3,
+            0.38,
+            0.51,
+            0.59,
+            0.74,
+            0.81,
+            0.92
+          ],
+          "special": 0.55,
+          "refillLiters": 0,
+          "tailScale": 1,
+          "leadIn": 22,
+          "section": "climb"
+        },
+        {
+          "difficulty": 3,
+          "meters": 250,
+          "km": 51.5,
+          "slope": 17.6,
+          "environment": "night",
+          "fuelAt": [
+            0.228,
+            0.455,
+            0.634,
+            0.846
+          ],
+          "coins": [
+            0.05,
+            0.12,
+            0.19,
+            0.3,
+            0.38,
+            0.51,
+            0.59,
+            0.74,
+            0.81,
+            0.92
+          ],
+          "special": 0.55,
+          "refillLiters": 0,
+          "tailScale": 1,
+          "leadIn": 26,
+          "section": ""
+        },
+        {
+          "difficulty": 4,
+          "meters": 255,
+          "km": 51.900000000000006,
+          "slope": 18.7,
+          "environment": "morning",
+          "fuelAt": [
+            0.228,
+            0.451,
+            0.65,
+            0.834
+          ],
+          "coins": [
+            0.05,
+            0.12,
+            0.19,
+            0.3,
+            0.38,
+            0.51,
+            0.59,
+            0.74,
+            0.81,
+            0.92
+          ],
+          "special": 0.55,
+          "refillLiters": 0,
+          "tailScale": 1,
+          "leadIn": 14,
+          "section": "ridge flat"
+        },
+        {
+          "difficulty": 5,
+          "meters": 260,
+          "km": 52.300000000000004,
+          "slope": 19.8,
+          "environment": "daylight",
+          "fuelAt": [
+            0.228,
+            0.427,
+            0.634,
+            0.846
+          ],
+          "coins": [
+            0.05,
+            0.12,
+            0.19,
+            0.3,
+            0.38,
+            0.51,
+            0.59,
+            0.74,
+            0.81,
+            0.92
+          ],
+          "special": 0.55,
+          "refillLiters": 0,
+          "tailScale": 1,
+          "leadIn": 18,
+          "section": ""
+        }
+      ],
+      "clearBonus": 90
+    },
+    {
+      "id": 3,
+      "stages": [
+        {
+          "difficulty": 1,
+          "meters": 250,
+          "km": 51.4,
+          "slope": 16.8,
+          "environment": "sunset",
+          "fuelAt": [
+            0.228,
+            0.423,
+            0.65,
+            0.834
+          ],
+          "coins": [
+            0.05,
+            0.12,
+            0.19,
+            0.3,
+            0.38,
+            0.51,
+            0.59,
+            0.74,
+            0.81,
+            0.92
+          ],
+          "special": 0.55,
+          "refillLiters": 0,
+          "tailScale": 1,
+          "leadIn": 22,
+          "section": "mud"
+        },
+        {
+          "difficulty": 2,
+          "meters": 255,
+          "km": 51.8,
+          "slope": 17.900000000000002,
+          "environment": "night",
+          "fuelAt": [
+            0.212,
+            0.443,
+            0.65,
+            0.85
+          ],
+          "coins": [
+            0.05,
+            0.12,
+            0.19,
+            0.3,
+            0.38,
+            0.51,
+            0.59,
+            0.74,
+            0.81,
+            0.92
+          ],
+          "special": 0.55,
+          "refillLiters": 0,
+          "tailScale": 1,
+          "leadIn": 26,
+          "section": "mud rolling"
+        },
+        {
+          "difficulty": 3,
+          "meters": 260,
+          "km": 52.199999999999996,
+          "slope": 19,
+          "environment": "morning",
+          "fuelAt": [
+            0.192,
+            0.443,
+            0.646,
+            0.846
+          ],
+          "coins": [
+            0.05,
+            0.12,
+            0.19,
+            0.3,
+            0.38,
+            0.51,
+            0.59,
+            0.74,
+            0.81,
+            0.92
+          ],
+          "special": 0.55,
+          "refillLiters": 0,
+          "tailScale": 1,
+          "leadIn": 14,
+          "section": "climb mud"
+        },
+        {
+          "difficulty": 4,
+          "meters": 265,
+          "km": 52.6,
+          "slope": 20.1,
+          "environment": "daylight",
+          "fuelAt": [
+            0.22,
+            0.443,
+            0.65,
+            0.842
+          ],
+          "coins": [
+            0.05,
+            0.12,
+            0.19,
+            0.3,
+            0.38,
+            0.51,
+            0.59,
+            0.74,
+            0.81,
+            0.92
+          ],
+          "special": 0.55,
+          "refillLiters": 0,
+          "tailScale": 1,
+          "leadIn": 18,
+          "section": "mud basin"
+        },
+        {
+          "difficulty": 5,
+          "meters": 270,
+          "km": 53,
+          "slope": 21.200000000000003,
+          "environment": "sunset",
+          "fuelAt": [
+            0.228,
+            0.439,
+            0.634,
+            0.846
+          ],
+          "coins": [
+            0.05,
+            0.12,
+            0.19,
+            0.3,
+            0.38,
+            0.51,
+            0.59,
+            0.74,
+            0.81,
+            0.92
+          ],
+          "special": 0.55,
+          "refillLiters": 0,
+          "tailScale": 1,
+          "leadIn": 22,
+          "section": "mud ridge"
+        }
+      ],
+      "clearBonus": 120
+    },
+    {
+      "id": 4,
+      "stages": [
+        {
+          "difficulty": 1,
+          "meters": 260,
+          "km": 52.1,
+          "slope": 18.2,
+          "environment": "night",
+          "fuelAt": [
+            0.228,
+            0.443,
+            0.666,
+            0.822
+          ],
+          "coins": [
+            0.05,
+            0.12,
+            0.19,
+            0.3,
+            0.38,
+            0.51,
+            0.59,
+            0.74,
+            0.81,
+            0.92
+          ],
+          "special": 0.55,
+          "refillLiters": 0,
+          "tailScale": 0.95,
+          "leadIn": 26,
+          "section": "chute"
+        },
+        {
+          "difficulty": 2,
+          "meters": 265,
+          "km": 52.5,
+          "slope": 19.3,
+          "environment": "morning",
+          "fuelAt": [
+            0.232,
+            0.443,
+            0.622,
+            0.846
+          ],
+          "coins": [
+            0.05,
+            0.12,
+            0.19,
+            0.3,
+            0.38,
+            0.51,
+            0.59,
+            0.74,
+            0.81,
+            0.92
+          ],
+          "special": 0.55,
+          "refillLiters": 0,
+          "tailScale": 1,
+          "leadIn": 14,
+          "section": "chute flat"
+        },
+        {
+          "difficulty": 3,
+          "meters": 270,
+          "km": 52.9,
+          "slope": 20.4,
+          "environment": "daylight",
+          "fuelAt": [
+            0.236,
+            0.443,
+            0.646,
+            0.846
+          ],
+          "coins": [
+            0.05,
+            0.12,
+            0.19,
+            0.3,
+            0.38,
+            0.51,
+            0.59,
+            0.74,
+            0.81,
+            0.92
+          ],
+          "special": 0.55,
+          "refillLiters": 0,
+          "tailScale": 0.95,
+          "leadIn": 18,
+          "section": "chute rolling"
+        },
+        {
+          "difficulty": 4,
+          "meters": 275,
+          "km": 53.300000000000004,
+          "slope": 21.5,
+          "environment": "sunset",
+          "fuelAt": [
+            0.228,
+            0.443,
+            0.646,
+            0.85
+          ],
+          "coins": [
+            0.05,
+            0.12,
+            0.19,
+            0.3,
+            0.38,
+            0.51,
+            0.59,
+            0.74,
+            0.81,
+            0.92
+          ],
+          "special": 0.55,
+          "refillLiters": 0,
+          "tailScale": 0.95,
+          "leadIn": 22,
+          "section": "ridge chute"
+        },
+        {
+          "difficulty": 5,
+          "meters": 280,
+          "km": 53.7,
+          "slope": 22.6,
+          "environment": "night",
+          "fuelAt": [
+            0.228,
+            0.36,
+            0.57,
+            0.77
+          ],
+          "coins": [
+            0.05,
+            0.12,
+            0.19,
+            0.3,
+            0.38,
+            0.51,
+            0.59,
+            0.74,
+            0.81,
+            0.92
+          ],
+          "special": 0.55,
+          "refillLiters": 1.22,
+          "tailScale": 1,
+          "leadIn": 26,
+          "section": ""
+        }
+      ],
+      "clearBonus": 150
+    },
+    {
+      "id": 5,
+      "stages": [
+        {
+          "difficulty": 1,
+          "meters": 270,
+          "km": 52.8,
+          "slope": 19.6,
+          "environment": "morning",
+          "fuelAt": [
+            0.228,
+            0.443,
+            0.654,
+            0.87
+          ],
+          "coins": [
+            0.05,
+            0.12,
+            0.19,
+            0.3,
+            0.38,
+            0.51,
+            0.59,
+            0.74,
+            0.81,
+            0.92
+          ],
+          "special": 0.55,
+          "refillLiters": 0,
+          "tailScale": 0.95,
+          "leadIn": 14,
+          "section": "rock"
+        },
+        {
+          "difficulty": 2,
+          "meters": 275,
+          "km": 53.199999999999996,
+          "slope": 20.700000000000003,
+          "environment": "daylight",
+          "fuelAt": [
+            0.228,
+            0.443,
+            0.646,
+            0.854
+          ],
+          "coins": [
+            0.05,
+            0.12,
+            0.19,
+            0.3,
+            0.38,
+            0.51,
+            0.59,
+            0.74,
+            0.81,
+            0.92
+          ],
+          "special": 0.55,
+          "refillLiters": 0,
+          "tailScale": 0.95,
+          "leadIn": 18,
+          "section": "rock steepUp"
+        },
+        {
+          "difficulty": 3,
+          "meters": 280,
+          "km": 53.599999999999994,
+          "slope": 21.8,
+          "environment": "sunset",
+          "fuelAt": [
+            0.212,
+            0.439,
+            0.65,
+            0.866
+          ],
+          "coins": [
+            0.05,
+            0.12,
+            0.19,
+            0.3,
+            0.38,
+            0.51,
+            0.59,
+            0.74,
+            0.81,
+            0.92
+          ],
+          "special": 0.55,
+          "refillLiters": 0,
+          "tailScale": 1,
+          "leadIn": 22,
+          "section": "rock ridge"
+        },
+        {
+          "difficulty": 4,
+          "meters": 285,
+          "km": 54,
+          "slope": 22.900000000000002,
+          "environment": "night",
+          "fuelAt": [
+            0.196,
+            0.459,
+            0.638,
+            0.862
+          ],
+          "coins": [
+            0.05,
+            0.12,
+            0.19,
+            0.3,
+            0.38,
+            0.51,
+            0.59,
+            0.74,
+            0.81,
+            0.92
+          ],
+          "special": 0.55,
+          "refillLiters": 0,
+          "tailScale": 0.7,
+          "leadIn": 20,
+          "section": "chute rock"
+        },
+        {
+          "difficulty": 5,
+          "meters": 290,
+          "km": 54.4,
+          "slope": 24,
+          "environment": "morning",
+          "fuelAt": [
+            0.22,
+            0.415,
+            0.626,
+            0.838
+          ],
+          "coins": [
+            0.05,
+            0.12,
+            0.19,
+            0.3,
+            0.38,
+            0.51,
+            0.59,
+            0.74,
+            0.81,
+            0.92
+          ],
+          "special": 0.55,
+          "refillLiters": 0,
+          "tailScale": 1,
+          "leadIn": 14,
+          "section": "rock basin ridge"
+        }
+      ],
+      "clearBonus": 180
+    },
+    {
+      "id": 6,
+      "stages": [
+        {
+          "difficulty": 1,
+          "meters": 280,
+          "km": 53.5,
+          "slope": 21,
+          "environment": "daylight",
+          "fuelAt": [
+            0.224,
+            0.455,
+            0.654,
+            0.846
+          ],
+          "coins": [
+            0.05,
+            0.12,
+            0.19,
+            0.3,
+            0.38,
+            0.51,
+            0.59,
+            0.74,
+            0.81,
+            0.92
+          ],
+          "special": 0.55,
+          "refillLiters": 0,
+          "tailScale": 1,
+          "leadIn": 18,
+          "section": "basin launch"
+        },
+        {
+          "difficulty": 2,
+          "meters": 285,
+          "km": 53.9,
+          "slope": 22.1,
+          "environment": "sunset",
+          "fuelAt": [
+            0.228,
+            0.443,
+            0.666,
+            0.846
+          ],
+          "coins": [
+            0.05,
+            0.12,
+            0.19,
+            0.3,
+            0.38,
+            0.51,
+            0.59,
+            0.74,
+            0.81,
+            0.92
+          ],
+          "special": 0.55,
+          "refillLiters": 0,
+          "tailScale": 1,
+          "leadIn": 8,
+          "section": "launch"
+        },
+        {
+          "difficulty": 3,
+          "meters": 290,
+          "km": 54.3,
+          "slope": 23.2,
+          "environment": "night",
+          "fuelAt": [
+            0.228,
+            0.451,
+            0.658,
+            0.846
+          ],
+          "coins": [
+            0.05,
+            0.12,
+            0.19,
+            0.3,
+            0.38,
+            0.51,
+            0.59,
+            0.74,
+            0.81,
+            0.92
+          ],
+          "special": 0.55,
+          "refillLiters": 0,
+          "tailScale": 0.7,
+          "leadIn": 12,
+          "section": "launch rolling"
+        },
+        {
+          "difficulty": 4,
+          "meters": 295,
+          "km": 54.7,
+          "slope": 24.3,
+          "environment": "morning",
+          "fuelAt": [
+            0.228,
+            0.475,
+            0.662,
+            0.85
+          ],
+          "coins": [
+            0.05,
+            0.12,
+            0.19,
+            0.3,
+            0.38,
+            0.51,
+            0.59,
+            0.74,
+            0.81,
+            0.92
+          ],
+          "special": 0.55,
+          "refillLiters": 0,
+          "tailScale": 1,
+          "leadIn": 32,
+          "section": "basin launch rock"
+        },
+        {
+          "difficulty": 5,
+          "meters": 300,
+          "km": 55.1,
+          "slope": 25.4,
+          "environment": "daylight",
+          "fuelAt": [
+            0.228,
+            0.443,
+            0.666,
+            0.846
+          ],
+          "coins": [
+            0.05,
+            0.12,
+            0.19,
+            0.3,
+            0.38,
+            0.51,
+            0.59,
+            0.74,
+            0.81,
+            0.92
+          ],
+          "special": 0.55,
+          "refillLiters": 0,
+          "tailScale": 0.9,
+          "leadIn": 18,
+          "section": ""
+        }
+      ],
+      "clearBonus": 200
+    },
+    {
+      "id": 7,
+      "stages": [
+        {
+          "difficulty": 1,
+          "meters": 290,
+          "km": 54.2,
+          "slope": 22.4,
+          "environment": "sunset",
+          "fuelAt": [
+            0.228,
+            0.427,
+            0.614,
+            0.824
+          ],
+          "coins": [
+            0.05,
+            0.12,
+            0.19,
+            0.3,
+            0.38,
+            0.51,
+            0.59,
+            0.74,
+            0.81,
+            0.92
+          ],
+          "special": 0.55,
+          "refillLiters": 1.05,
+          "tailScale": 1,
+          "leadIn": 22,
+          "section": "mud steepUp"
+        },
+        {
+          "difficulty": 2,
+          "meters": 295,
+          "km": 54.6,
+          "slope": 23.5,
+          "environment": "night",
+          "fuelAt": [
+            0.212,
+            0.463,
+            0.65,
+            0.796
+          ],
+          "coins": [
+            0.05,
+            0.12,
+            0.19,
+            0.3,
+            0.38,
+            0.51,
+            0.59,
+            0.74,
+            0.81,
+            0.92
+          ],
+          "special": 0.55,
+          "refillLiters": 1.05,
+          "tailScale": 0.7,
+          "leadIn": 20,
+          "section": "chute rock"
+        },
+        {
+          "difficulty": 3,
+          "meters": 300,
+          "km": 55,
+          "slope": 24.599999999999998,
+          "environment": "morning",
+          "fuelAt": [
+            0.216,
+            0.443,
+            0.642,
+            0.808
+          ],
+          "coins": [
+            0.05,
+            0.12,
+            0.19,
+            0.3,
+            0.38,
+            0.51,
+            0.59,
+            0.74,
+            0.81,
+            0.92
+          ],
+          "special": 0.55,
+          "refillLiters": 1.05,
+          "tailScale": 1,
+          "leadIn": 14,
+          "section": "basin launch mud"
+        },
+        {
+          "difficulty": 4,
+          "meters": 305,
+          "km": 55.400000000000006,
+          "slope": 25.7,
+          "environment": "daylight",
+          "fuelAt": [
+            0.22,
+            0.423,
+            0.658,
+            0.82
+          ],
+          "coins": [
+            0.05,
+            0.12,
+            0.19,
+            0.3,
+            0.38,
+            0.51,
+            0.59,
+            0.74,
+            0.81,
+            0.92
+          ],
+          "special": 0.55,
+          "refillLiters": 1.05,
+          "tailScale": 1,
+          "leadIn": 18,
+          "section": "rock ridge"
+        },
+        {
+          "difficulty": 5,
+          "meters": 310,
+          "km": 55.800000000000004,
+          "slope": 26.799999999999997,
+          "environment": "sunset",
+          "fuelAt": [
+            0.228,
+            0.443,
+            0.63,
+            0.772
+          ],
+          "coins": [
+            0.05,
+            0.12,
+            0.19,
+            0.3,
+            0.38,
+            0.51,
+            0.59,
+            0.74,
+            0.81,
+            0.92
+          ],
+          "special": 0.55,
+          "refillLiters": 1.05,
+          "tailScale": 0.7,
+          "leadIn": 22,
+          "section": "rock launch basin"
+        }
+      ],
+      "clearBonus": 220
+    },
+    {
+      "id": 8,
+      "stages": [
+        {
+          "difficulty": 1,
+          "meters": 300,
+          "km": 54.9,
+          "slope": 23.799999999999997,
+          "environment": "night",
+          "fuelAt": [
+            0.232,
+            0.447,
+            0.634,
+            0.812
+          ],
+          "coins": [
+            0.05,
+            0.12,
+            0.19,
+            0.3,
+            0.38,
+            0.51,
+            0.59,
+            0.74,
+            0.81,
+            0.92
+          ],
+          "special": 0.55,
+          "refillLiters": 1,
+          "tailScale": 1,
+          "leadIn": 26,
+          "section": "mud basin launch"
+        },
+        {
+          "difficulty": 2,
+          "meters": 305,
+          "km": 55.3,
+          "slope": 24.9,
+          "environment": "morning",
+          "fuelAt": [
+            0.208,
+            0.443,
+            0.638,
+            0.8
+          ],
+          "coins": [
+            0.05,
+            0.12,
+            0.19,
+            0.3,
+            0.38,
+            0.51,
+            0.59,
+            0.74,
+            0.81,
+            0.92
+          ],
+          "special": 0.55,
+          "refillLiters": 1,
+          "tailScale": 1,
+          "leadIn": 14,
+          "section": "rock ridge chute"
+        },
+        {
+          "difficulty": 3,
+          "meters": 310,
+          "km": 55.699999999999996,
+          "slope": 25.999999999999996,
+          "environment": "daylight",
+          "fuelAt": [
+            0.224,
+            0.447,
+            0.654,
+            0.808
+          ],
+          "coins": [
+            0.05,
+            0.12,
+            0.19,
+            0.3,
+            0.38,
+            0.51,
+            0.59,
+            0.74,
+            0.81,
+            0.92
+          ],
+          "special": 0.55,
+          "refillLiters": 1,
+          "tailScale": 1,
+          "leadIn": 18,
+          "section": "chute mud launch"
+        },
+        {
+          "difficulty": 4,
+          "meters": 315,
+          "km": 56.1,
+          "slope": 27.099999999999998,
+          "environment": "sunset",
+          "fuelAt": [
+            0.248,
+            0.439,
+            0.658,
+            0.808
+          ],
+          "coins": [
+            0.05,
+            0.12,
+            0.19,
+            0.3,
+            0.38,
+            0.51,
+            0.59,
+            0.74,
+            0.81,
+            0.92
+          ],
+          "special": 0.55,
+          "refillLiters": 1,
+          "tailScale": 0.95,
+          "leadIn": 22,
+          "section": "basin launch rough"
+        },
+        {
+          "difficulty": 5,
+          "meters": 320,
+          "km": 56.5,
+          "slope": 28.199999999999996,
+          "environment": "night",
+          "fuelAt": [
+            0.232,
+            0.427,
+            0.65,
+            0.816
+          ],
+          "coins": [
+            0.05,
+            0.12,
+            0.19,
+            0.3,
+            0.38,
+            0.51,
+            0.59,
+            0.74,
+            0.81,
+            0.92
+          ],
+          "special": 0.55,
+          "refillLiters": 1,
+          "tailScale": 1,
+          "leadIn": 24,
+          "section": "mud rock ridge basin launch"
+        }
+      ],
+      "clearBonus": 300
+    }
+  ],
+  "terrain": {
+    "seed": 51001,
+    "seedStep": 97,
+    "approach": 12,
+    "runout": 14,
+    "surface": 1.25,
+    "lengthVariation": 0.22,
+    "stageStep": 0.035,
+    "noiseRate": 1.36,
+    "noiseRatio": 2.1,
+    "warningAngle": 14,
+    "warningLead": 5,
+    "stall": {
+      "stallAngle": 23,
+      "stallSeconds": 3,
+      "stepGain": 0.35,
+      "slipSpeed": 3
+    },
+    "segments": {
+      "flat": {
+        "length": 10,
+        "minAngle": 0,
+        "maxAngle": 0,
+        "waves": 0,
+        "roughness": 0,
+        "curvature": 1,
+        "smooth": 2,
+        "elevation": 0,
+        "direction": 1,
+        "friction": 1.25
+      },
+      "gentleUp": {
+        "length": 26,
+        "minAngle": 0,
+        "maxAngle": 14,
+        "waves": 0,
+        "roughness": 0,
+        "curvature": 1,
+        "smooth": 6,
+        "elevation": 1,
+        "direction": 1,
+        "friction": 1.25
+      },
+      "gentleDown": {
+        "length": 26,
+        "minAngle": -13,
+        "maxAngle": 0,
+        "waves": 0,
+        "roughness": 0,
+        "curvature": 1,
+        "smooth": 6,
+        "elevation": -1,
+        "direction": 1,
+        "friction": 1.25
+      },
+      "rolling": {
+        "length": 47,
+        "minAngle": -19,
+        "maxAngle": 20,
+        "waves": 2,
+        "roughness": 0.3,
+        "curvature": 1,
+        "smooth": 5,
+        "elevation": 0,
+        "direction": 1,
+        "friction": 1.25
+      },
+      "longUp": {
+        "length": 43,
+        "minAngle": 0,
+        "maxAngle": 26,
+        "waves": 0,
+        "roughness": 0.45,
+        "curvature": 1,
+        "smooth": 8,
+        "elevation": 1,
+        "direction": 1,
+        "friction": 1.25
+      },
+      "steepUp": {
+        "length": 31,
+        "minAngle": 0,
+        "maxAngle": 35,
+        "waves": 0,
+        "roughness": 0.8,
+        "curvature": 1,
+        "smooth": 6,
+        "elevation": 1,
+        "direction": 1,
+        "friction": 1.25
+      },
+      "steepDown": {
+        "length": 37,
+        "minAngle": -32,
+        "maxAngle": 0,
+        "waves": 0,
+        "roughness": 0.5,
+        "curvature": 1,
+        "smooth": 7,
+        "elevation": -1,
+        "direction": 1,
+        "friction": 1.25
+      },
+      "bumps": {
+        "length": 20,
+        "minAngle": -9,
+        "maxAngle": 9,
+        "waves": 4,
+        "roughness": 0,
+        "curvature": 1,
+        "smooth": 3,
+        "elevation": 0,
+        "direction": 1,
+        "friction": 1.25
+      },
+      "rough": {
+        "length": 26,
+        "minAngle": -12,
+        "maxAngle": 14,
+        "waves": 3,
+        "roughness": 3,
+        "curvature": 0.95,
+        "smooth": 3,
+        "elevation": 0,
+        "direction": 1,
+        "friction": 1.13
+      },
+      "uneven": {
+        "length": 39,
+        "minAngle": -20,
+        "maxAngle": 23,
+        "waves": 2,
+        "roughness": 3,
+        "curvature": 1.45,
+        "smooth": 4,
+        "elevation": 0,
+        "direction": 1,
+        "friction": 1.25
+      },
+      "crest": {
+        "length": 34,
+        "minAngle": -27,
+        "maxAngle": 30,
+        "waves": 1,
+        "roughness": 0.35,
+        "curvature": 0.85,
+        "smooth": 4,
+        "elevation": 0,
+        "direction": 1,
+        "friction": 1.25
+      },
+      "valley": {
+        "length": 36,
+        "minAngle": -26,
+        "maxAngle": 25,
+        "waves": 1,
+        "roughness": 0.3,
+        "curvature": 1,
+        "smooth": 6,
+        "elevation": 0,
+        "direction": -1,
+        "friction": 1.25
+      },
+      "offroad": {
+        "length": 42,
+        "minAngle": -12,
+        "maxAngle": 23,
+        "waves": 2,
+        "roughness": 4,
+        "curvature": 1.1,
+        "smooth": 5,
+        "elevation": 0.35,
+        "direction": 1,
+        "friction": 1.04
+      },
+      "climb": {
+        "length": 16,
+        "minAngle": 0,
+        "maxAngle": 45,
+        "waves": 0,
+        "roughness": 0,
+        "curvature": 1,
+        "smooth": 8,
+        "elevation": 1,
+        "direction": 1,
+        "friction": 1.25
+      },
+      "mud": {
+        "length": 24,
+        "minAngle": -6,
+        "maxAngle": 15,
+        "waves": 1,
+        "roughness": 1.8,
+        "curvature": 1,
+        "smooth": 4,
+        "elevation": 0.5,
+        "direction": 1,
+        "friction": 0.48
+      },
+      "rock": {
+        "length": 25,
+        "minAngle": -14,
+        "maxAngle": 17,
+        "waves": 4,
+        "roughness": 4,
+        "curvature": 1,
+        "smooth": 3,
+        "elevation": 0,
+        "direction": 1,
+        "friction": 1.13
+      },
+      "chute": {
+        "length": 28,
+        "minAngle": -33,
+        "maxAngle": 0,
+        "waves": 0,
+        "roughness": 0,
+        "curvature": 1,
+        "smooth": 6,
+        "elevation": -1,
+        "direction": 1,
+        "friction": 1.25
+      },
+      "basin": {
+        "length": 38,
+        "minAngle": -29,
+        "maxAngle": 27,
+        "waves": 1,
+        "roughness": 0.3,
+        "curvature": 1,
+        "smooth": 5,
+        "elevation": 0,
+        "direction": -1,
+        "friction": 1.25
+      },
+      "launch": {
+        "length": 35,
+        "minAngle": -12,
+        "maxAngle": 21,
+        "waves": 1,
+        "roughness": 0,
+        "curvature": 1,
+        "smooth": 6,
+        "elevation": 0,
+        "direction": 1,
+        "friction": 1.25
+      },
+      "ridge": {
+        "length": 31,
+        "minAngle": 0,
+        "maxAngle": 46,
+        "waves": 1,
+        "roughness": 0,
+        "curvature": 1,
+        "smooth": 7,
+        "elevation": 0,
+        "direction": 1,
+        "friction": 1.25
+      }
+    },
+    "levels": [
+      {
+        "scale": 0.62,
+        "pool": "gentleUp gentleDown rolling flat"
+      },
+      {
+        "scale": 0.72,
+        "pool": "gentleUp gentleDown rolling bumps crest"
+      },
+      {
+        "scale": 0.8,
+        "pool": "rolling valley longUp crest bumps"
+      },
+      {
+        "scale": 0.8,
+        "pool": "longUp steepDown rough crest valley"
+      },
+      {
+        "scale": 0.84,
+        "pool": "uneven steepUp rolling valley steepDown"
+      },
+      {
+        "scale": 0.88,
+        "pool": "steepUp rough offroad valley steepDown crest"
+      },
+      {
+        "scale": 0.93,
+        "pool": "steepDown bumps offroad uneven steepUp crest"
+      },
+      {
+        "scale": 1,
+        "pool": "offroad valley uneven steepUp crest rough steepDown"
+      }
+    ],
+    "gates": [
+      {
+        "route": 10,
+        "passDrag": 0.2,
+        "angle": 41.3,
+        "length": 74,
+        "smooth": 6,
+        "roughness": 0,
+        "frequency": 1,
+        "friction": 1.25
+      },
+      {
+        "route": 20,
+        "passDrag": 0,
+        "angle": 47,
+        "length": 78,
+        "smooth": 6,
+        "roughness": 2,
+        "frequency": 1.4,
+        "friction": 1.12
+      },
+      {
+        "route": 30,
+        "passDrag": 0.4,
+        "angle": 47.8,
+        "length": 78,
+        "smooth": 6,
+        "roughness": 1.7,
+        "frequency": 1.15,
+        "friction": 1.26
+      }
+    ],
+    "mudDrag": 0.04
+  },
+  "collectibles": {
+    "perGroup": 8,
+    "spacing": 1.16,
+    "density": 1,
+    "formation": "auto",
+    "coinSize": 0.81,
+    "coinRadius": 0.42,
+    "coinHeight": 1.12,
+    "fuelSize": 1.24,
+    "fuelRadius": 0.67,
+    "fuelHeight": 1.32,
+    "spinHz": 0.82,
+    "floatHz": 0.78,
+    "bob": 0.063,
+    "sparkle": 1,
+    "effectSeconds": 0.58,
+    "arcHeight": 0.65
+  }
+}

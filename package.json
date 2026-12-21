@@ -1,0 +1,26 @@
+{
+  "name": "coffee-delivery",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "test": "node tools/validate.mjs && node tools/vehicle-smoke.mjs && node tests/routes.mjs && node tests/economy.mjs && node tests/persistence.mjs && node tests/audio.mjs && node tests/physics.mjs && node tests/collectibles.mjs && node tests/fuel.mjs",
+    "test:terrain": "node tests/gates.mjs && node tests/terrain.mjs",
+    "preview": "vite preview --host 127.0.0.1",
+    "test:driving": "node tests/handling.mjs && node tests/driving.mjs",
+    "package": "npm run build && node tools/validate.mjs && python3 tools/package.py"
+  },
+  "dependencies": {
+    "planck": "^1.5.1"
+  },
+  "devDependencies": {
+    "ajv": "^8.20.0",
+    "sharp": "0.34.5",
+    "svgo": "4.0.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8"
+  },
+  "description": "Coffee Rush · standalone HTML5"
+}

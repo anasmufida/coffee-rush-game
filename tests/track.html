@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <base href="/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Coffee Rush · Test Track</title>
+  <style>
+    html body{padding-top:74px}
+    header#qa{position:fixed;top:0;left:0;right:0;text-align:center;z-index:5;font:600 13px system-ui;color:#ffebbf}
+    #qa nav{display:flex;justify-content:center;gap:4px;padding:5px}
+    #qa button{font-size:clamp(11px,2vw,15px);height:36px;padding:0 1.4vw;border-radius:10px;box-shadow:none}
+    #qa button[aria-pressed=true]{background:#ecae23}
+    #qa output{font-variant-numeric:tabular-nums}
+  </style>
+</head>
+<body>
+<header id="qa"><nav aria-label="Pilih kendaraan"></nav>
+<output aria-live="off">Lintasan 340 m · Pilih mobil untuk mulai · Tanpa save</output></header>
+<main id="app"><div id="world"></div><div id="ui">Memuat lintasan…</div></main>
+<aside id="rotate">Putar perangkat untuk bermain</aside><div id="warning" role="alert"></div>
+<script type="module" src="/tests/boot.ts"></script>
+</body></html>
